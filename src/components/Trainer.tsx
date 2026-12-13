@@ -136,13 +136,13 @@ export function Trainer() {
   const summary = `DMJ trainer · ${setup} · ${n} attempts · Dash→Melee ${fm(m1, s1)} · Melee→Jump ${fm(m2, s2)} · ${n ? pct(inBand / n) : '–'} in safe band · ${n ? pct(expected) : '–'} expected in game (window ${P.w1a}–${P.w1b} / ${P.w2a}–${P.w2b} frames at ${P.fps} fps)`
 
   return (
-    <section className="band alt" id="trainer">
+    <section className="band" id="trainer">
       <div className="wrap">
         <div className="head">
-          <h2>Trainer</h2>
+          <h2>Hand baseline</h2>
           <p className="sub">
-            For the hand routes. Plug your controller into this computer or pair it by Bluetooth, press a button, then roll or swipe DMJ. Each
-            attempt is timed to the millisecond and placed on the game’s frame grid.
+            Optional: put a number on your manual DMJ today, so the script has something to beat. Plug a controller into this computer, press a
+            button, and do your usual DMJ; each try is timed to the millisecond and placed on the game’s frame grid.
           </p>
         </div>
         <div className="tgrid">

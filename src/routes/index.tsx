@@ -61,18 +61,17 @@ function Home() {
       </header>
 
       <nav className="secnav scroll" aria-label="Sections">
-        <a href="#plan">Fastest routes</a>
+        <a href="#plan">Plans</a>
         <a href="#lab">Lab</a>
-        <a href="#trainer">Trainer</a>
         <a href="#facts">Facts</a>
         <a href="#routes">All routes</a>
+        <a href="#trainer">Hand baseline</a>
         <a href="#sources">Sources</a>
       </nav>
 
       <main>
         <Plans />
         <LabLog />
-        <Trainer />
 
         <section className="band" id="facts">
           <div className="wrap">
@@ -102,8 +101,9 @@ function Home() {
         </section>
 
         <OptionsList />
+        <Trainer />
 
-        <section className="band" id="sources">
+        <section className="band alt" id="sources">
           <div className="wrap">
             <div className="head">
               <h2>Sources</h2>

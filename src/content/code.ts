@@ -1,6 +1,6 @@
 export const CODE: { title: string; note: string; code: string }[] = [
   {
-    title: 'Plan C: Cronus Zen GPC script',
+    title: 'Plan A: Cronus Zen GPC script',
     note: 'Untested. Check the PS5_ button names in Zen Studio. R3 is a placeholder: use a button you leave unbound in Returnal.',
     code: `main {
     vm_tctrl(-9);                              // ~1 ms script loop; use -5 if unstable
@@ -15,7 +15,7 @@ combo DMJ {
 }`,
   },
   {
-    title: 'DIY chip: ATtiny412 firmware (Arduino IDE + megaTinyCore)',
+    title: 'DIY chip (dropped): ATtiny412 firmware, kept for reference',
     note: 'Untested sketch. Board menu: ATtiny412, 5 MHz internal or lower (it runs on the pad’s 1.8 V), BOD disabled. Measure every line before soldering.',
     code: `// One paddle fires Dash -> Melee -> Jump from inside a DualSense.
 // Lines are active-low 1.8 V on BDM-030/040; measure yours first.
@@ -90,7 +90,7 @@ void loop() {
 }`,
   },
   {
-    title: 'Remote Play: chiaki-ng macro patch sketch (gui/src/streamsession.cpp)',
+    title: 'Plan B: chiaki-ng macro patch sketch (gui/src/streamsession.cpp)',
     note: 'Untested outline against chiaki-ng 1.10.1. Wire both the Mac and the PS5 to the router.',
     code: `// Members to add to StreamSession:
 //   QTimer macro_tick; QElapsedTimer macro_clock; bool macro_on = false; uint32_t macro_buttons = 0;

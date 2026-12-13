@@ -19,7 +19,6 @@ export const PRESETS: { id: string; label: string; set: Partial<Model> }[] = [
   { id: 'recipe', label: 'Macro recipe, 33 ms', set: { hold: 33, g1: 33, g2: 33, jit: 0 } },
   { id: 'floor', label: 'Macro floor, 25 ms', set: { hold: 28, g1: 25, g2: 25, jit: 0 } },
   { id: 'wifi', label: 'Macro over Wi-Fi', set: { hold: 33, g1: 33, g2: 33, jit: 8 } },
-  { id: 'swipe', label: 'Swipe, 17 mm at 0.5 m/s', set: { hold: 40, g1: 34, g2: 34, jit: 4 } },
   { id: 'roll', label: 'Finger roll', set: { hold: 60, g1: 40, g2: 40, jit: 14 } },
   { id: 'mash', label: 'All at once', set: { hold: 40, g1: 0, g2: 0, jit: 4 } },
 ]

@@ -49,7 +49,7 @@ export function WindowKpi() {
   )
 }
 
-const blank = { route: 'swipe', hold: '33', g1: '33', g2: '33', n: '50', ok: '', note: '' }
+const blank = { route: 'zen', hold: '33', g1: '33', g2: '33', n: '20', ok: '', note: '' }
 
 export function LabLog() {
   const [lab, setLab] = useLab()
@@ -104,12 +104,12 @@ export function LabLog() {
   const gaps = [...byGap.entries()].sort((x, y) => x[0] - y[0])
 
   return (
-    <section className="band" id="lab">
+    <section className="band alt" id="lab">
       <div className="wrap">
         <div className="head">
           <h2>Lab: find the window, then prove it</h2>
           <p className="sub">
-            “Every time” is a logged streak, not a feeling. Any route works here: set the gaps on a macro device, or the spacing and speed of a swipe.
+            “Every time” is a logged streak, not a feeling. Set the gaps in your script, run each setting 20 times, and log how many came out clean.
           </p>
         </div>
         <div className="lab">

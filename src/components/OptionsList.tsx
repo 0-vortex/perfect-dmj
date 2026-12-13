@@ -32,16 +32,22 @@ function NoteInput({ id, value, onSave }: { id: string; value: string; onSave: (
 
 function Row({ o, track, setTrack }: { o: Option; track: Track; setTrack: (fn: (t: Track) => Track) => void }) {
   const t = track[o.id] || {}
+  const status = t.status || (o.dropped ? 'Dropped' : 'Not started')
   const save = (patch: { status?: string; note?: string }) => setTrack((all) => ({ ...all, [o.id]: { ...all[o.id], ...patch } }))
   return (
     <details className={o.vc === 'out' ? 'rt out' : 'rt'} id={`r-${o.id}`}>
       <summary>
         <span className="rn">{o.name}</span>
         <span className={`v v-${o.vc}`}>{o.vt}</span>
-        <span className="rc">{o.costT}</span>
-        <span className="rs">{t.status && t.status !== 'Not started' ? t.status : ''}</span>
+        <span className="rc">{o.dropped ?? o.costT}</span>
+        <span className="rs">{status !== 'Not started' && status !== 'Dropped' ? status : ''}</span>
       </summary>
       <div className="rb">
+        {o.dropped && (
+          <p className="why">
+            <b>Dropped:</b> {o.dropped}
+          </p>
+        )}
         <p className="sum">{o.sum}</p>
         <dl className="kv">
           <div>
@@ -76,7 +82,7 @@ function Row({ o, track, setTrack }: { o: Option; track: Track; setTrack: (fn: (
         <div className="ctl">
           <label htmlFor={`st-${o.id}`}>
             Status
-            <select id={`st-${o.id}`} value={t.status || 'Not started'} onChange={(e) => save({ status: e.target.value })}>
+            <select id={`st-${o.id}`} value={status} onChange={(e) => save({ status: e.target.value })}>
               {STATUSES.map((s) => (
                 <option key={s}>{s}</option>
               ))}
@@ -111,7 +117,8 @@ export function OptionsList() {
         <div className="head">
           <h2>Every route, by category</h2>
           <p className="sub">
-            {OPTIONS.length} routes in {CATS.length} categories. Open a row for how it works, the catch and its sources; the status and note are yours.
+            {OPTIONS.filter((o) => o.vc !== 'out').length} live routes and {OPTIONS.filter((o) => o.vc === 'out').length} dropped or ruled out, with
+            the reason. Open a row for how it works, the catch and its sources; the status and note are yours.
           </p>
         </div>
         <nav className="chips" aria-label="Categories">

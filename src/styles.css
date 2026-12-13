@@ -217,6 +217,7 @@ form.f .wide, .wide { grid-column: 1 / -1; }
 .rb { padding: 0 16px 16px; }
 .rb p { margin: 6px 0; font-size: 15px; }
 .rb .sum { font-size: 16px; }
+.rb .why { color: var(--hot); font-weight: 600; }
 .v { flex: none; font: 600 13px/1 Inter, sans-serif; padding: 6px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--line); color: var(--ink); }
 .v-a { background: var(--hotf); border-color: var(--hotf); color: #1d0702; }
 .v-b, .v-c { background: var(--field); border-color: var(--field); color: var(--on); }
