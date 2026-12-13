@@ -5,6 +5,12 @@
 
 > All notable changes to this project will be documented in this file
 
+## [1.1.0](https://github.com/0-vortex/perfect-dmj/compare/v1.0.0...v1.1.0) (2026-12-13)
+
+### 🍕 Features
+
+* rank adapters and chiaki-ng first, drop rejected routes with reasons, add BFG compatibility ([1c5ded8](https://github.com/0-vortex/perfect-dmj/commit/1c5ded8439203168cd924660875356b9414df3e7))
+
 ## 1.0.0 (2026-12-13)
 
 ### 🍕 Features
