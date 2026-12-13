@@ -5,6 +5,12 @@
 
 > All notable changes to this project will be documented in this file
 
+## [1.2.0](https://github.com/0-vortex/perfect-dmj/compare/v1.1.0...v1.2.0) (2026-12-13)
+
+### 🍕 Features
+
+* drop homebrew, XIM and FGC 2; add a no-code chiaki-ng key-macro test; plain test-log wording ([8a13909](https://github.com/0-vortex/perfect-dmj/commit/8a13909ff34a9bee0f1bee73890497a8c4ef8336))
+
 ## [1.1.0](https://github.com/0-vortex/perfect-dmj/compare/v1.0.0...v1.1.0) (2026-12-13)
 
 ### 🍕 Features
