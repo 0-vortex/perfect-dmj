@@ -15,6 +15,26 @@ combo DMJ {
 }`,
   },
   {
+    title: 'Plan B first touch: Hammerspoon key macro for chiaki-ng (~/.hammerspoon/init.lua)',
+    note: 'Untested. Map Q, W and E to R1, Square and L1 in chiaki-ng’s keyboard settings first (or change the letters below). Hammerspoon needs Accessibility permission, and key events go to the app in front, so keep chiaki-ng focused. The trigger is Ctrl+Option+D; change it to any spare key or mouse button.',
+    code: `-- One hotkey fires Dash -> Melee -> Jump through chiaki-ng's keyboard controls.
+local DASH, MELEE, JUMP = "q", "w", "e"         -- keys mapped to R1, Square, L1 in chiaki-ng
+local G1, G2, JUMP_HOLD = 0.033, 0.033, 0.200   -- seconds: 33 ms gaps, jump held 200 ms
+
+local function key(k, isDown) hs.eventtap.event.newKeyEvent({}, k, isDown):post() end
+
+hs.hotkey.bind({ "ctrl", "alt" }, "d", function()
+  key(DASH, true)
+  hs.timer.doAfter(G1, function()
+    key(DASH, false); key(MELEE, true)
+    hs.timer.doAfter(G2, function()
+      key(MELEE, false); key(JUMP, true)
+      hs.timer.doAfter(JUMP_HOLD, function() key(JUMP, false) end)
+    end)
+  end)
+end)`,
+  },
+  {
     title: 'DIY chip (dropped): ATtiny412 firmware, kept for reference',
     note: 'Untested sketch. Board menu: ATtiny412, 5 MHz internal or lower (it runs on the pad’s 1.8 V), BOD disabled. Measure every line before soldering.',
     code: `// One paddle fires Dash -> Melee -> Jump from inside a DualSense.

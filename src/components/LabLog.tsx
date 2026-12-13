@@ -107,14 +107,14 @@ export function LabLog() {
     <section className="band alt" id="lab">
       <div className="wrap">
         <div className="head">
-          <h2>Lab: find the window, then prove it</h2>
+          <h2>Test log</h2>
           <p className="sub">
-            “Every time” is a logged streak, not a feeling. Set the gaps in your script, run each setting 20 times, and log how many came out clean.
+            Optional. Once a script runs, try one gap setting 20 times and write down how many DMJs worked. The chart shows which settings never miss: that’s how you find the shortest timing that still lands every time.
           </p>
         </div>
         <div className="lab">
           <div>
-            <h3>Sweep</h3>
+            <h3>How to use it</h3>
             <ol className="steps">
               <li>Get the Atropian Blade, pick a flat spot, and note how far ten good DMJs carry you.</li>
               <li>Start at 33 ms between presses (two frames), Jump held 200 ms. Do 20 tries, log the clean count.</li>

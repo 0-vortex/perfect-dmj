@@ -62,7 +62,7 @@ function Home() {
 
       <nav className="secnav scroll" aria-label="Sections">
         <a href="#plan">Plans</a>
-        <a href="#lab">Lab</a>
+        <a href="#lab">Test log</a>
         <a href="#facts">Facts</a>
         <a href="#routes">All routes</a>
         <a href="#trainer">Hand baseline</a>

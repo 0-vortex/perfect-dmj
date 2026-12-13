@@ -1,7 +1,7 @@
 import { X, type Src } from './options'
 
 export const PLAN_SUB =
-  'Keep the way you play and let a script do the timing. A Cronus Zen is the default; chiaki-ng is the code-it-yourself route on your Mac. No adapter lists the Victrix BFG, so plan on its PC (XInput) mode, wired, with a DualSense as the fallback. A modded pad is a separate decision, worth it only if you want a new controller anyway.'
+  'Run two cheap tests in parallel. Tonight, for free: chiaki-ng on your Mac with a key macro, no code. This week: a Cronus Zen ordered from a store with free returns. Zen LINK also reaches the PS5 through Remote Play, so the free test previews how the box will behave. No adapter lists the Victrix BFG, so plan on its PC (XInput) mode, wired, with a DualSense as the fallback. A modded pad is a separate decision.'
 
 export type Plan = {
   tag: string
@@ -35,14 +35,16 @@ export const PLANS: Plan[] = [
   {
     tag: 'Plan B',
     route: 'chiaki',
-    title: 'chiaki-ng with your own macro code',
-    why: 'The most programmable route and free: fork the open-source Remote Play client, add a timed macro where it merges controller input, and build it on your Mac. You play from the stream, so everything else gets 60–80 ms of extra lag.',
+    title: 'chiaki-ng on your Mac, key macro first',
+    why: 'Free, and you can start tonight. The first touch needs no code: chiaki-ng takes keyboard input alongside your controller, so a Hammerspoon hotkey can press three mapped keys 33 ms apart. If DMJ lands, move the timer into chiaki-ng’s own code. You play from the stream, so everything else gets 60–80 ms of extra lag.',
     cost: '$0',
-    time: 'A weekend of coding',
+    time: '≈1–2 h tonight; a weekend for the code version',
     steps: [
-      { id: 'b1', t: 'Fork streetpea/chiaki-ng and build it on the Mac' },
-      { id: 'b2', t: 'Add the macro state from the sketch in Starter code (R1 → Square → L1)' },
-      { id: 'b3', t: 'Mac and PS5 both on Ethernet; sweep the gaps in the lab' },
+      { id: 'b1', t: 'Install chiaki-ng (signed Mac build from its releases page) and register it with your PS5' },
+      { id: 'b1b', t: 'Check whether it sees your BFG; a DualSense works out of the box' },
+      { id: 'b2', t: 'In its keyboard settings, map three spare keys to R1, Square and L1' },
+      { id: 'b2b', t: 'Install Hammerspoon and paste the script in Starter code; fire it with chiaki-ng in front' },
+      { id: 'b3', t: 'Later: fork chiaki-ng and move the macro into its code (sketch in Starter code)' },
     ],
     note: 'Packets carry no timestamps, so Wi-Fi retries can shift a press by 20 ms or more.',
   },
@@ -68,7 +70,8 @@ export const LADDER: { name: string; h: number | null; label: string; route: str
   { name: 'Cronus Zen + Zen LINK', h: 3, label: '≈3 h + shipping', route: 'zen' },
   { name: 'PC version on your Mac', h: 3, label: '≈3 h, last resort', route: 'pc' },
   { name: 'Titan Two + P5General', h: 5, label: '≈4–6 h + shipping', route: 'titan' },
-  { name: 'chiaki-ng macro code', h: 10, label: '≈8–12 h of coding', route: 'chiaki' },
+  { name: 'chiaki-ng + key macro (no code)', h: 1.5, label: '≈1–2 h, free', route: 'chiaki' },
+  { name: 'chiaki-ng macro in code', h: 10, label: '≈8–12 h of coding', route: 'chiaki' },
 ]
 
 export const STAGES = [
