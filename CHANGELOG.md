@@ -5,6 +5,12 @@
 
 > All notable changes to this project will be documented in this file
 
+## [1.3.0](https://github.com/0-vortex/perfect-dmj/compare/v1.2.0...v1.3.0) (2026-12-14)
+
+### 🍕 Features
+
+* **tools:** chiaki-ng DMJ trigger with 17-50 ms gaps and a one-click launcher ([1bb2a2e](https://github.com/0-vortex/perfect-dmj/commit/1bb2a2ef8bb90ed33187053fd561760df497927e))
+
 ## [1.2.0](https://github.com/0-vortex/perfect-dmj/compare/v1.1.0...v1.2.0) (2026-12-13)
 
 ### 🍕 Features

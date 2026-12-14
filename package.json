@@ -1,6 +1,6 @@
 {
   "name": "@0-vortex/perfect-dmj",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Fastest route to a perfect Returnal DMJ on PS5: ranked routes, timing model, lab log and trainer",
   "private": true,
   "sideEffects": false,
