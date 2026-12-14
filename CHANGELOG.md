@@ -5,6 +5,12 @@
 
 > All notable changes to this project will be documented in this file
 
+## [1.4.0](https://github.com/0-vortex/perfect-dmj/compare/v1.3.0...v1.4.0) (2026-12-14)
+
+### 📝 Documentation
+
+* **tools:** TV setup guide for relaying the controller through chiaki-ng ([b487654](https://github.com/0-vortex/perfect-dmj/commit/b48765485cdc56ffb65cbcd67e1ac79841af8b23))
+
 ## [1.3.0](https://github.com/0-vortex/perfect-dmj/compare/v1.2.0...v1.3.0) (2026-12-14)
 
 ### 🍕 Features
