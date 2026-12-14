@@ -21,6 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `src/content/code.ts` — starter code (Cronus GPC, ATtiny firmware, chiaki-ng patch)
 - `src/lib/timing.ts` — frame math; the simulation is seeded so prerendered HTML and the browser agree
 - `src/lib/store.ts` — `usePersisted`: one localStorage entry, read after mount
+- `tools/chiaki-dmj/` — Mac helper that fires the DMJ through chiaki-ng from one controller button; `start.command` launches chiaki-ng with the SDL fixes plus the helper. Not part of the site build.
 
 ## Conventions
 

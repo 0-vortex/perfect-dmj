@@ -415,3 +415,6 @@ dist/
 .playwright-mcp
 .claude/tmp/
 .claude/launch.json
+
+# Local build of the chiaki-ng DMJ helper
+tools/chiaki-dmj/dmj-trigger
