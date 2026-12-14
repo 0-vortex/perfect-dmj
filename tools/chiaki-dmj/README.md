@@ -22,6 +22,10 @@ The first run builds the helper with `clang` (Xcode Command Line Tools) and macO
 - `SDL_JOYSTICK_HIDAPI_PS3=0` and `SDL_JOYSTICK_HIDAPI_PS4=0`: SDL3, inside chiaki-ng, keeps asking the BFG whether it is a PS3 or PS4 pad. The BFG never answers, each request blocks for seconds, and chiaki-ng's window lags and never uses the controller. With those checks off, SDL treats the BFG as a gamepad straight away.
 - `SDL_AUDIO_DRIVER=dummy` only when macOS's audio service has stopped answering: otherwise chiaki-ng hangs at start waiting for it.
 
+## Playing on the TV
+
+To watch the PS5 on the TV and use the Mac only to relay the controller, with chiaki-ng's video turned off and an optional direct cable to the PS5, see [TV-SETUP.md](TV-SETUP.md).
+
 ## Limits
 
 - chiaki-ng has to be the app in front, because the keys go to the focused app.
