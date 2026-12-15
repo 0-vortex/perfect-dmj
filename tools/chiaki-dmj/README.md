@@ -24,7 +24,7 @@ The first run builds the helper with `clang` (Xcode Command Line Tools) and macO
 
 ## Playing on the TV
 
-To watch the PS5 on the TV and use the Mac only to relay the controller, with chiaki-ng's video turned off and an optional direct cable to the PS5, see [TV-SETUP.md](TV-SETUP.md).
+To watch the PS5 on the TV and use the Mac only to relay the controller, with chiaki-ng's audio and video turned off and an optional direct cable to the PS5, see [TV-SETUP.md](TV-SETUP.md).
 
 ## Limits
 
