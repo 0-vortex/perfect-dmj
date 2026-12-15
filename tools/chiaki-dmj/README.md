@@ -17,6 +17,16 @@ Fires Returnal's DMJ (Dash R1 → Melee Square → Jump L1) from one controller 
 
 The first run builds the helper with `clang` (Xcode Command Line Tools) and macOS asks for **Accessibility** permission for the terminal app, which the helper needs to send keys.
 
+## Record your own DMJs
+
+`./start.command record` starts chiaki-ng with the helper in record mode. It sends nothing; it logs the R1, Square and L1 presses you make by hand for each DMJ, in milliseconds from the first press.
+
+1. At the start, press R1, Square, L1 and L3 once each so it learns them.
+2. Do a DMJ by hand. Within 4 seconds of letting go of the last button, rate it with L3: once perfect, twice good, three times mid, four times bad.
+3. Each attempt prints when every press went down and up, plus the dash → melee and melee → jump gaps, and is added to `recordings/<date>.csv`.
+
+The timings of the perfect attempts are what the macro should replay.
+
 ## Why the launcher sets SDL variables
 
 - `SDL_JOYSTICK_HIDAPI_PS3=0` and `SDL_JOYSTICK_HIDAPI_PS4=0`: SDL3, inside chiaki-ng, keeps asking the BFG whether it is a PS3 or PS4 pad. The BFG never answers, each request blocks for seconds, and chiaki-ng's window lags and never uses the controller. With those checks off, SDL treats the BFG as a gamepad straight away.

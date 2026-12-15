@@ -418,3 +418,6 @@ dist/
 
 # Local build of the chiaki-ng DMJ helper
 tools/chiaki-dmj/dmj-trigger
+
+# DMJ recordings from record mode
+tools/chiaki-dmj/recordings/

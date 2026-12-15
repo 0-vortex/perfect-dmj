@@ -29,8 +29,10 @@ The PS5 shows Returnal on the TV as usual, sound included. The Victrix Pro BFG p
 - 17 ms, the shortest gap the helper offers, landed good DMJs but not perfect ones.
 - After a macro DMJ the follow-up dash didn't come out, so neither long gap on the test route was cleared. The first needs a medium-or-better DMJ plus a dash; the second needs a perfect DMJ plus a dash.
 
-**Open**
-- Why the follow-up dash doesn't come out after the macro. The same DMJ plus dash by hand through chiaki-ng tells whether the macro or the Remote Play path causes it.
+**Why the macro falls short of a DMJ by hand**
+- By hand, the dash and the jump are held: holding the dash extends it. The follow-up dash comes once the dash's 1-second cooldown is back, by which point you're in high-momentum freefall.
+- The macro taps the dash for one gap and lets go, holds the jump 200 ms, and has no follow-up dash.
+- In a perfect DMJ you see only a boosted jump. In a bad one you see the dash carry you a little further, the blade start its swing, and by its second or third frame you're already in the air.
 
 ## Play
 
@@ -42,7 +44,7 @@ The PS5 shows Returnal on the TV as usual, sound included. The Victrix Pro BFG p
 
 ## Improvements to try
 
-1. **Separate gaps.** L3 steps through 17 → 21 → 25 → 33 → 41 → 50 ms, and the same gap is used for dash → melee and for melee → jump. 17 ms, about one frame, got closest. Giving each step its own gap would let them be tuned apart; that needs a change to the helper.
+1. **Replay a recorded DMJ.** Record mode (see the [README](README.md#record-your-own-dmjs)) logs the presses of DMJs you do by hand, with your rating of each. The macro then replays the timings of the perfect ones, dash hold and follow-up dash included.
 2. **Macro inside chiaki-ng.** Building the DMJ into chiaki-ng removes the "keep chiaki-ng in front" rule and the Accessibility permission, and keeps D-pad down from reaching the game.
    - It hooks into `StreamSession::SendFeedbackState()` in `gui/src/streamsession.cpp`.
    - It needs a chiaki-ng build from source: Homebrew (not installed on this Mac) plus the dependencies in its [macOS build workflow](https://github.com/chiaki-ng/chiaki-ng/blob/v1.10.1/.github/workflows/build-macos-arm.yml). Expect roughly 30–60 minutes the first time.

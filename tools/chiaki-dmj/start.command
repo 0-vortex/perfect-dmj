@@ -1,6 +1,7 @@
 #!/bin/bash
 # One-click DMJ test: starts chiaki-ng with the controller fix, then the DMJ trigger helper.
-# Double-click in Finder, or run ./start.command [starting gap in ms, e.g. 25].
+# Double-click in Finder, or run ./start.command [starting gap in ms, e.g. 25],
+# or ./start.command record to log DMJs you do by hand instead of sending the macro.
 set -euo pipefail
 cd "$(dirname "$0")"
 
