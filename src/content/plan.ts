@@ -90,9 +90,15 @@ const s = (t: string, u: string): Src => ({ t, u })
 export const FACTS: { k: string; v: string; c: string; s: Src[] }[] = [
   {
     k: 'The move',
-    v: 'Dash, then a melee swing cancels the dash’s recovery, then a jump cancels the swing and keeps the dash’s speed. Horizontal speed and distance only. Needs the Atropian Blade; works with no enemy around.',
+    v: 'Dash, then a melee cancels the dash’s activation, then a jump cancels the melee and launches you with all of the dash’s speed and momentum, which normally trails off at the end of a dash. Needs the Atropian Blade; works with no enemy around.',
     c: 'community',
     s: [s('Kotaku', 'https://kotaku.com/saves-dont-matter-when-you-can-beat-returnal-in-less-th-1846931442'), X.gamerant],
+  },
+  {
+    k: 'How it plays',
+    v: 'Holding dash extends it, and dash has a 1-second cooldown. By hand: hold R1, tap Square, hold L1, then dash again once the cooldown is back, already in high-momentum freefall. A perfect DMJ shows only a boosted jump. In a weaker one you see the dash carry you a little further and the blade start to swing, and by its second or third frame you are already in the air. It is still a jump, so it gains height as well as distance.',
+    c: 'yours',
+    s: [],
   },
   { k: 'Your bindings', v: 'Dash R1, Melee Square, Jump L1. Every recipe on this page uses them.', c: 'yours', s: [] },
   {
