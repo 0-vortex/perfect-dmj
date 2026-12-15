@@ -31,12 +31,11 @@ The PS5 shows Returnal on the TV as usual, sound included. The Victrix Pro BFG p
 - 40 DMJs recorded on 2026-12-16 in record mode: 5 perfect, 15 good, 15 mid, 2 bad, 3 unrated.
   - The timing was steady and the same for every rating: Square 0–25 ms after R1, L1 a median 32 ms after Square (13–72 ms), all three held together for 0.5–2 s. Perfect ones were neither faster nor slower than good or mid ones, so what separates them doesn't show at millisecond level on the Mac. One candidate is where the presses land against the game's 16.7 ms frames, which shifts every attempt.
   - The only difference between ratings was how long you held: every good DMJ was held 0.9 s or longer, while most mid ones were let go within 1.1 s. That could be cause (holding extends the move) or effect (you hold until you land, and a better DMJ flies longer). The two perfect DMJs that included the follow-up were held 0.6 s, with the follow-up about 2.1 s after the first press.
-  - R1 and Square went down in the same millisecond in several good and mid DMJs, and Square came first in one perfect one, so dash and melee don't need separate frames.
   - The BFG dropped off USB 9 times in about 6 minutes of recording, against once in the 102-minute cable session. chiaki-ng and the recorder both lost it each time, so the Mac itself lost the device.
 
 **The macro**
 - Until 2026-12-15 it tapped each button for one gap and held the jump 200 ms. At 17 ms it landed good DMJs but not perfect ones, the follow-up dash didn't come out, and neither long gap on the test route was cleared. The first gap needs a medium-or-better DMJ plus a dash; the second needs a perfect DMJ plus a dash.
-- It now copies the recorded timing: R1, Square 12 ms later, L1 32 ms after Square, all three held and let go 600 ms after R1, before the dash's cooldown ends. Not tested yet.
+- Every timing is now set in `dmj.conf`: when each button is pressed, how long it's held, and an optional follow-up dash. Its two presets copy the recorded timing (Square 12 ms after R1, L1 32 ms after Square) and let go at 600 or 1200 ms. Not tested yet.
 
 ## Play
 
@@ -44,11 +43,11 @@ The PS5 shows Returnal on the TV as usual, sound included. The Victrix Pro BFG p
 2. Double-click `start.command`.
 3. Connect to the PS5 in chiaki-ng; it's listed at 192.168.2.2. The window shows "Audio and Video Disabled"; watch the TV.
 4. Press **D-pad down**, then **L3**, once each so the helper learns them.
-5. Keep chiaki-ng in front on the Mac, since the helper's keys go to the front app. **D-pad down** fires the DMJ; **L3** steps the melee → jump gap.
+5. Keep chiaki-ng in front on the Mac, since the helper's keys go to the front app. **D-pad down** fires the DMJ; **L3** switches preset.
 
 ## Improvements to try
 
-1. **Rate the macro.** In your corner spot, rate 10 macro DMJs with the default 600 ms hold and 10 with `./start.command 32 1200`, and compare with your hand result: 20 of the 37 rated DMJs by hand were good or perfect. If the longer hold rates better, holding is a cause; then try the melee → jump gaps. Record mode (see the [README](README.md#record-your-own-dmjs)) logs DMJs by hand for comparison.
+1. **Rate the macro.** In your corner spot, rate 10 macro DMJs with the `hand 600` preset and 10 with `hand 1200`, and compare with your hand result: 20 of the 37 rated DMJs by hand were good or perfect. If the longer hold rates better, holding is a cause. Then tune the intervals in `dmj.conf`. Record mode (see the [README](README.md#record-your-own-dmjs)) logs DMJs by hand for comparison.
 2. **Macro inside chiaki-ng.** Building the DMJ into chiaki-ng removes the "keep chiaki-ng in front" rule and the Accessibility permission, and keeps D-pad down from reaching the game.
    - It hooks into `StreamSession::SendFeedbackState()` in `gui/src/streamsession.cpp`.
    - It needs a chiaki-ng build from source: Homebrew (not installed on this Mac) plus the dependencies in its [macOS build workflow](https://github.com/chiaki-ng/chiaki-ng/blob/v1.10.1/.github/workflows/build-macos-arm.yml). Expect roughly 30–60 minutes the first time.

@@ -1,10 +1,9 @@
 // DMJ trigger for chiaki-ng: one controller button fires R1 -> Square -> L1 (Returnal's dash, melee, jump).
 // It sends chiaki-ng's default keyboard keys for those buttons (3, \, 2) to the app in front.
-// The timing copies DMJs recorded by hand: Square 12 ms after R1, L1 32 ms after Square, all three held
-// together and let go 600 ms after R1, before the dash's 1 s cooldown ends, so your follow-up dash still works.
-// At start you press the trigger button (D-pad down) and then the gap button (L3) once so it learns them.
-// The gap button cycles the melee -> jump gap: 16 / 24 / 32 / 40 / 48 ms.
-// Optional arguments: starting melee -> jump gap in ms, then how long to hold all three in ms (default 600).
+// Every timing comes from presets in dmj.conf next to it. The file is read again on every DMJ, so edits apply
+// to the next one without a restart.
+// At start you press the trigger button (D-pad down) and then the preset button (L3) once so it learns them.
+// The preset button switches to the next preset. Optional argument: the name of the preset to start with.
 // Record mode (argument "record") sends nothing: it logs your own R1 / Square / L1 presses for each DMJ you do
 // by hand, rated with L3 presses afterwards, to recordings/<date>.csv.
 #include <ApplicationServices/ApplicationServices.h>
@@ -19,12 +18,58 @@
 #include <unistd.h>
 
 enum { KEY_R1 = 0x14 /* 3 */, KEY_SQUARE = 0x2A /* backslash */, KEY_L1 = 0x13 /* 2 */ };
-static const int GAPS[] = {16, 24, 32, 40, 48};   // melee -> jump, ms
-#define NGAPS ((int)(sizeof GAPS / sizeof *GAPS))
-static int gi = 2;                 // start at 32 ms, the median of the recorded DMJs
-static const int MELEE_AT = 12;    // dash -> melee, ms
-static int RELEASE_AT = 600;       // all three let go this long after the dash, ms
 static volatile int busy = 0;
+
+// One preset from dmj.conf, all in ms. Press times count from the previous press; holds from their own press.
+typedef struct { char name[40]; int dash_hold, melee_at, melee_hold, jump_at, jump_hold, follow_at, follow_hold; } Preset;
+static Preset presets[16];
+static int npresets = 0, cur = 0;
+static char conf_path[1024];
+
+static int load_presets(void) {                  // 1 if dmj.conf has at least one preset
+  FILE *f = fopen(conf_path, "r");
+  if (!f) return 0;
+  Preset tmp[16]; int n = -1; char line[256];
+  while (fgets(line, sizeof line, f)) {
+    char *s = line, *hash = strchr(line, '#');
+    if (hash) *hash = 0;
+    while (*s == ' ' || *s == '\t') s++;
+    size_t len = strlen(s);
+    while (len && strchr(" \t\r\n", s[len - 1])) s[--len] = 0;
+    if (!*s) continue;
+    if (*s == '[') {
+      char *e = strchr(s, ']');
+      if (!e || n >= 15) continue;
+      *e = 0; n++; memset(&tmp[n], 0, sizeof tmp[n]);
+      snprintf(tmp[n].name, sizeof tmp[n].name, "%s", s + 1);
+      continue;
+    }
+    char k[64]; int v;
+    if (n < 0 || sscanf(s, "%63[a-z_] = %d", k, &v) != 2) continue;
+    if (v < 0) v = 0;
+    if (v > 5000) v = 5000;
+    if (!strcmp(k, "dash_hold")) tmp[n].dash_hold = v;
+    else if (!strcmp(k, "melee_after_dash")) tmp[n].melee_at = v;
+    else if (!strcmp(k, "melee_hold")) tmp[n].melee_hold = v;
+    else if (!strcmp(k, "jump_after_melee")) tmp[n].jump_at = v;
+    else if (!strcmp(k, "jump_hold")) tmp[n].jump_hold = v;
+    else if (!strcmp(k, "followup_after_jump")) tmp[n].follow_at = v;
+    else if (!strcmp(k, "followup_hold")) tmp[n].follow_hold = v;
+  }
+  fclose(f);
+  if (n < 0) return 0;
+  memcpy(presets, tmp, sizeof(Preset) * (n + 1));
+  npresets = n + 1;
+  if (cur >= npresets) cur = 0;
+  return 1;
+}
+
+static void print_preset(const char *what, const Preset *p) {
+  int m = p->melee_at, j = m + p->jump_at;
+  printf("%s [%s]: R1 0-%d, Square %d-%d, L1 %d-%d", what, p->name, p->dash_hold, m, m + p->melee_hold, j, j + p->jump_hold);
+  if (p->follow_at) printf(", follow-up R1 %d-%d", j + p->follow_at, j + p->follow_at + p->follow_hold);
+  printf(" ms\n");
+}
 
 typedef struct { uint32_t usage; CFIndex value; int hat; } Input;
 static Input trig, cyc;
@@ -39,16 +84,22 @@ static void key(CGKeyCode k, bool down) {
   CGEventPost(kCGHIDEventTap, e);
   CFRelease(e);
 }
+typedef struct { int t; CGKeyCode k; bool down; } Ev;
 static void *run_dmj(void *arg) {
-  int g = GAPS[gi];
+  Preset p = *(Preset *)arg; free(arg);
+  int m = p.melee_at, j = m + p.jump_at, f = j + p.follow_at, n = 0;
+  Ev ev[8];
+  ev[n++] = (Ev){ 0, KEY_R1, true };  ev[n++] = (Ev){ p.dash_hold, KEY_R1, false };
+  ev[n++] = (Ev){ m, KEY_SQUARE, true }; ev[n++] = (Ev){ m + p.melee_hold, KEY_SQUARE, false };
+  ev[n++] = (Ev){ j, KEY_L1, true };  ev[n++] = (Ev){ j + p.jump_hold, KEY_L1, false };
+  if (p.follow_at) { ev[n++] = (Ev){ f, KEY_R1, true }; ev[n++] = (Ev){ f + p.follow_hold, KEY_R1, false }; }
+  for (int i = 1; i < n; i++) {                  // order by time, keeping the order above for ties
+    Ev x = ev[i]; int k = i - 1;
+    while (k >= 0 && ev[k].t > x.t) { ev[k + 1] = ev[k]; k--; }
+    ev[k + 1] = x;
+  }
   uint64_t t0 = mach_absolute_time();
-  key(KEY_R1, true);
-  mach_wait_until(t0 + ms2abs(MELEE_AT));
-  key(KEY_SQUARE, true);
-  mach_wait_until(t0 + ms2abs(MELEE_AT + g));
-  key(KEY_L1, true);
-  mach_wait_until(t0 + ms2abs(RELEASE_AT));
-  key(KEY_R1, false); key(KEY_SQUARE, false); key(KEY_L1, false);
+  for (int i = 0; i < n; i++) { mach_wait_until(t0 + ms2abs(ev[i].t)); key(ev[i].k, ev[i].down); }
   busy = 0;
   return NULL;
 }
@@ -127,20 +178,26 @@ static void on_value(void *ctx, IOReturn r, void *sender, IOHIDValueRef value) {
     if ((hat && centered) || (!hat && v == 0)) return;     // wait for a press
     Input in = { usage, v, hat };
     if (stage == 0) { trig = in; stage = 1; trigDown = 1;
-      printf("Trigger learned. Now press the button that changes the gap (L3).\n"); }
+      printf("Trigger learned. Now press the button that switches preset (L3).\n"); }
     else if (!(in.hat == trig.hat && in.usage == trig.usage && (!hat || in.value == trig.value))) { cyc = in; stage = 2; cycDown = 1;
-      printf("Gap button learned.\n\nReady: trigger = DMJ (Square %d ms after R1, L1 %d ms after Square, all held %d ms), gap button = next melee -> jump gap (16-48 ms). Keep chiaki-ng in front.\n", MELEE_AT, GAPS[gi], RELEASE_AT); }
+      printf("Preset button learned.\n\nReady. Keep chiaki-ng in front.\n");
+      print_preset("Preset", &presets[cur]); }
     return;
   }
 
   int t = matches(&trig, hat, usage, v);
   if (t >= 0) {
-    if (t && !trigDown && !busy) { busy = 1; pthread_t th; pthread_create(&th, NULL, run_dmj, NULL); pthread_detach(th); }
+    if (t && !trigDown && !busy) {
+      if (!load_presets()) printf("Couldn't read %s; using the last presets read.\n", conf_path);
+      Preset *p = malloc(sizeof *p); *p = presets[cur];
+      busy = 1; pthread_t th; pthread_create(&th, NULL, run_dmj, p); pthread_detach(th);
+      print_preset("DMJ", p);
+    }
     trigDown = t;
   }
   int c = matches(&cyc, hat, usage, v);
   if (c >= 0) {
-    if (c && !cycDown) { gi = (gi + 1) % NGAPS; printf("Melee -> jump now %d ms\n", GAPS[gi]); }
+    if (c && !cycDown) { load_presets(); cur = (cur + 1) % npresets; print_preset("Preset", &presets[cur]); }
     cycDown = c;
   }
 }
@@ -148,9 +205,13 @@ static void on_value(void *ctx, IOReturn r, void *sender, IOHIDValueRef value) {
 int main(int argc, char **argv) {
   setvbuf(stdout, NULL, _IONBF, 0);
   rec = argc > 1 && strcmp(argv[1], "record") == 0;
-  if (argc > 1 && !rec) { int want = atoi(argv[1]); for (int i = 0; i < NGAPS; i++) if (GAPS[i] == want) gi = i; }
-  if (argc > 2 && !rec) { int hold = atoi(argv[2]); if (hold >= 100 && hold <= 3000) RELEASE_AT = hold; }
   mach_timebase_info(&tb);
+  if (!rec) {
+    if (!getcwd(conf_path, sizeof conf_path - 16)) conf_path[0] = 0;
+    strcat(conf_path, "/dmj.conf");
+    if (!load_presets()) { printf("No presets found in %s\n", conf_path); return 1; }
+    if (argc > 1) for (int i = 0; i < npresets; i++) if (!strcmp(presets[i].name, argv[1])) cur = i;
+  }
   if (!rec) {
     const void *k[] = { kAXTrustedCheckOptionPrompt }; const void *vv[] = { kCFBooleanTrue };
     CFDictionaryRef opts = CFDictionaryCreate(NULL, k, vv, 1, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
