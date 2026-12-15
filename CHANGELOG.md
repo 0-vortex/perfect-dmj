@@ -5,6 +5,12 @@
 
 > All notable changes to this project will be documented in this file
 
+## [1.5.0](https://github.com/0-vortex/perfect-dmj/compare/v1.4.0...v1.5.0) (2026-12-15)
+
+### 📝 Documentation
+
+* **tools:** TV setup built on tested results, chiaki-ng audio and video off ([b2b83c9](https://github.com/0-vortex/perfect-dmj/commit/b2b83c9cc7e176ff12c5ae5a611ec80bb60a310d))
+
 ## [1.4.0](https://github.com/0-vortex/perfect-dmj/compare/v1.3.0...v1.4.0) (2026-12-14)
 
 ### 📝 Documentation
