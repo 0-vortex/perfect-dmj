@@ -5,6 +5,20 @@
 
 > All notable changes to this project will be documented in this file
 
+## [1.6.0](https://github.com/0-vortex/perfect-dmj/compare/v1.5.0...v1.6.0) (2026-12-15)
+
+### 🍕 Features
+
+* **tools:** record mode logs and rates DMJs done by hand ([21c8370](https://github.com/0-vortex/perfect-dmj/commit/21c83708ec187fc3c7452bfae6205b0f2ae69cf8))
+
+### 🐛 Bug Fixes
+
+* **content:** DMJ description matches how it plays by hand ([a101ba1](https://github.com/0-vortex/perfect-dmj/commit/a101ba13db1a6438f0635adb9db36e031f9e7b1d))
+
+### 📝 Documentation
+
+* **tools:** cable results, PS5 DNS step and 17 ms gap results in TV setup ([8e7008c](https://github.com/0-vortex/perfect-dmj/commit/8e7008c75b30cbaf3081c620bffe08ef3e722288))
+
 ## [1.5.0](https://github.com/0-vortex/perfect-dmj/compare/v1.4.0...v1.5.0) (2026-12-15)
 
 ### 📝 Documentation
