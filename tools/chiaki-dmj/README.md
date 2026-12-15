@@ -2,18 +2,18 @@
 
 Fires Returnal's DMJ (Dash R1 → Melee Square → Jump L1) from one controller button while you play through [chiaki-ng](https://github.com/streetpea/chiaki-ng), the open-source PS Remote Play client, on a Mac.
 
-**Tested 2026-12-14** with a Victrix Pro BFG Reloaded (PS5 mode, wired) and chiaki-ng 1.10.1: reliable even through the stream, and the 33 ms setting landed one to two frames slower than a perfect DMJ, so the shorter gaps are the next thing to try.
+**Tested 2026-12-14 and 2026-12-15** with a Victrix Pro BFG Reloaded (PS5 mode, wired) and chiaki-ng 1.10.1: reliable even through the stream. Since 2026-12-16 the timing copies DMJs recorded by hand; that version isn't tested yet.
 
 ## How it works
 
-`dmj-trigger` watches your controller and, when you press the trigger button, sends chiaki-ng's default keyboard keys for R1, Square and L1 (`3`, `\`, `2`) to the app in front, each held until the next one starts and L1 held 200 ms. chiaki-ng merges keyboard and controller input, so you keep playing on the controller.
+`dmj-trigger` watches your controller and, when you press the trigger button, sends chiaki-ng's default keyboard keys for R1, Square and L1 (`3`, `\`, `2`) to the app in front: Square 12 ms after R1, L1 32 ms after Square, and all three held until 600 ms after R1. That copies DMJs recorded by hand, and letting go before the dash's 1-second cooldown ends keeps your follow-up dash working. chiaki-ng merges keyboard and controller input, so you keep playing on the controller.
 
 ## Use it
 
 1. Register chiaki-ng with your PS5 and leave its keyboard keys at the defaults (Settings › Keys, Keyboard as controller on).
-2. Quit chiaki-ng, then double-click `start.command` (or run `./start.command 25` to start at 25 ms).
+2. Quit chiaki-ng, then double-click `start.command` (or run `./start.command 24` to start with a 24 ms melee → jump gap, or `./start.command 32 1200` to also hold all three for 1200 ms instead of 600).
 3. Connect to the PS5 in chiaki-ng, then in the helper's window press **D-pad down** (trigger) and then **L3** (gap button) once so it learns them.
-4. Keep chiaki-ng in front. **D-pad down** fires the DMJ; **L3** steps the gap through 17 → 21 → 25 → 33 → 41 → 50 ms.
+4. Keep chiaki-ng in front. **D-pad down** fires the DMJ; **L3** steps the melee → jump gap through 16 → 24 → 32 → 40 → 48 ms.
 
 The first run builds the helper with `clang` (Xcode Command Line Tools) and macOS asks for **Accessibility** permission for the terminal app, which the helper needs to send keys.
 

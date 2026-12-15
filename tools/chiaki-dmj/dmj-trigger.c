@@ -1,7 +1,10 @@
 // DMJ trigger for chiaki-ng: one controller button fires R1 -> Square -> L1 (Returnal's dash, melee, jump).
 // It sends chiaki-ng's default keyboard keys for those buttons (3, \, 2) to the app in front.
+// The timing copies DMJs recorded by hand: Square 12 ms after R1, L1 32 ms after Square, all three held
+// together and let go 600 ms after R1, before the dash's 1 s cooldown ends, so your follow-up dash still works.
 // At start you press the trigger button (D-pad down) and then the gap button (L3) once so it learns them.
-// The gap button cycles 17 / 21 / 25 / 33 / 41 / 50 ms between presses. Optional argument: starting gap in ms.
+// The gap button cycles the melee -> jump gap: 16 / 24 / 32 / 40 / 48 ms.
+// Optional arguments: starting melee -> jump gap in ms, then how long to hold all three in ms (default 600).
 // Record mode (argument "record") sends nothing: it logs your own R1 / Square / L1 presses for each DMJ you do
 // by hand, rated with L3 presses afterwards, to recordings/<date>.csv.
 #include <ApplicationServices/ApplicationServices.h>
@@ -16,10 +19,11 @@
 #include <unistd.h>
 
 enum { KEY_R1 = 0x14 /* 3 */, KEY_SQUARE = 0x2A /* backslash */, KEY_L1 = 0x13 /* 2 */ };
-static const int GAPS[] = {17, 21, 25, 33, 41, 50};
+static const int GAPS[] = {16, 24, 32, 40, 48};   // melee -> jump, ms
 #define NGAPS ((int)(sizeof GAPS / sizeof *GAPS))
-static int gi = 3;                 // start at 33 ms (two frames at 60 fps)
-static const int JUMP_HOLD = 200;  // ms
+static int gi = 2;                 // start at 32 ms, the median of the recorded DMJs
+static const int MELEE_AT = 12;    // dash -> melee, ms
+static int RELEASE_AT = 600;       // all three let go this long after the dash, ms
 static volatile int busy = 0;
 
 typedef struct { uint32_t usage; CFIndex value; int hat; } Input;
@@ -39,12 +43,12 @@ static void *run_dmj(void *arg) {
   int g = GAPS[gi];
   uint64_t t0 = mach_absolute_time();
   key(KEY_R1, true);
-  mach_wait_until(t0 + ms2abs(g));
-  key(KEY_R1, false); key(KEY_SQUARE, true);
-  mach_wait_until(t0 + ms2abs(2 * g));
-  key(KEY_SQUARE, false); key(KEY_L1, true);
-  mach_wait_until(t0 + ms2abs(2 * g + JUMP_HOLD));
-  key(KEY_L1, false);
+  mach_wait_until(t0 + ms2abs(MELEE_AT));
+  key(KEY_SQUARE, true);
+  mach_wait_until(t0 + ms2abs(MELEE_AT + g));
+  key(KEY_L1, true);
+  mach_wait_until(t0 + ms2abs(RELEASE_AT));
+  key(KEY_R1, false); key(KEY_SQUARE, false); key(KEY_L1, false);
   busy = 0;
   return NULL;
 }
@@ -125,7 +129,7 @@ static void on_value(void *ctx, IOReturn r, void *sender, IOHIDValueRef value) {
     if (stage == 0) { trig = in; stage = 1; trigDown = 1;
       printf("Trigger learned. Now press the button that changes the gap (L3).\n"); }
     else if (!(in.hat == trig.hat && in.usage == trig.usage && (!hat || in.value == trig.value))) { cyc = in; stage = 2; cycDown = 1;
-      printf("Gap button learned.\n\nReady: trigger = DMJ at %d ms gaps, gap button = next gap (17-50 ms). Keep chiaki-ng in front.\n", GAPS[gi]); }
+      printf("Gap button learned.\n\nReady: trigger = DMJ (Square %d ms after R1, L1 %d ms after Square, all held %d ms), gap button = next melee -> jump gap (16-48 ms). Keep chiaki-ng in front.\n", MELEE_AT, GAPS[gi], RELEASE_AT); }
     return;
   }
 
@@ -136,7 +140,7 @@ static void on_value(void *ctx, IOReturn r, void *sender, IOHIDValueRef value) {
   }
   int c = matches(&cyc, hat, usage, v);
   if (c >= 0) {
-    if (c && !cycDown) { gi = (gi + 1) % NGAPS; printf("Gap now %d ms\n", GAPS[gi]); }
+    if (c && !cycDown) { gi = (gi + 1) % NGAPS; printf("Melee -> jump now %d ms\n", GAPS[gi]); }
     cycDown = c;
   }
 }
@@ -145,6 +149,7 @@ int main(int argc, char **argv) {
   setvbuf(stdout, NULL, _IONBF, 0);
   rec = argc > 1 && strcmp(argv[1], "record") == 0;
   if (argc > 1 && !rec) { int want = atoi(argv[1]); for (int i = 0; i < NGAPS; i++) if (GAPS[i] == want) gi = i; }
+  if (argc > 2 && !rec) { int hold = atoi(argv[2]); if (hold >= 100 && hold <= 3000) RELEASE_AT = hold; }
   mach_timebase_info(&tb);
   if (!rec) {
     const void *k[] = { kAXTrustedCheckOptionPrompt }; const void *vv[] = { kCFBooleanTrue };
