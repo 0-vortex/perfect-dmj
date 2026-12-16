@@ -189,9 +189,10 @@ static void on_value(void *ctx, IOReturn r, void *sender, IOHIDValueRef value) {
   if (t >= 0) {
     if (t && !trigDown && !busy) {
       if (!load_presets()) printf("Couldn't read %s; using the last presets read.\n", conf_path);
-      Preset *p = malloc(sizeof *p); *p = presets[cur];
+      Preset sent = presets[cur], *p = malloc(sizeof *p);  // the thread frees p, so print our own copy
+      *p = sent;
       busy = 1; pthread_t th; pthread_create(&th, NULL, run_dmj, p); pthread_detach(th);
-      print_preset("DMJ", p);
+      print_preset("DMJ", &sent);
     }
     trigDown = t;
   }
