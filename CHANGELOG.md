@@ -5,6 +5,17 @@
 
 > All notable changes to this project will be documented in this file
 
+## [1.7.0](https://github.com/0-vortex/perfect-dmj/compare/v1.6.0...v1.7.0) (2026-12-16)
+
+### 🍕 Features
+
+* **tools:** every macro timing set in dmj.conf, L3 switches presets ([593dde9](https://github.com/0-vortex/perfect-dmj/commit/593dde9813ca5d6753b3fea777016a1f7f326088))
+* **tools:** macro replays the DMJ timing recorded by hand ([0a4ebca](https://github.com/0-vortex/perfect-dmj/commit/0a4ebcab8adf780d1dbaf21609c6b7d52d168eb5))
+
+### 🐛 Bug Fixes
+
+* **tools:** DMJ console line no longer reads freed memory ([a697c76](https://github.com/0-vortex/perfect-dmj/commit/a697c761379a59c50945c9a044c1819d27f51996))
+
 ## [1.6.0](https://github.com/0-vortex/perfect-dmj/compare/v1.5.0...v1.6.0) (2026-12-15)
 
 ### 🍕 Features
