@@ -100,6 +100,15 @@ export const FACTS: { k: string; v: string; c: string; s: Src[] }[] = [
     c: 'yours',
     s: [],
   },
+  {
+    k: 'On PC',
+    v: 'A 2023 PC tip uses a macro: dash, melee and jump go down in that order with no gap between them, dash and melee are let go straight away, and jump is held 500 ms. Untested on PS5: Remote Play sends controller states, and whether presses in the same instant keep their order there is the open question.',
+    c: 'community',
+    s: [
+      s('Reddit r/Returnal: DMJ super jump on PC tip (2023)', 'https://www.reddit.com/r/Returnal/comments/11ejkkf/dmj_super_jump_on_pc_tip/'),
+      s('Imgur: the PC macro (Feb 2023)', 'https://imgur.com/p7ArNLM'),
+    ],
+  },
   { k: 'Your bindings', v: 'Dash R1, Melee Square, Jump L1. Every recipe on this page uses them.', c: 'yours', s: [] },
   {
     k: 'Frame rate',
