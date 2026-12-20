@@ -5,6 +5,12 @@
 
 > All notable changes to this project will be documented in this file
 
+## [1.8.0](https://github.com/0-vortex/perfect-dmj/compare/v1.7.0...v1.8.0) (2026-12-20)
+
+### 📝 Documentation
+
+* **content:** PC DMJ macro tip with its sources ([3c74d2e](https://github.com/0-vortex/perfect-dmj/commit/3c74d2e7d89b5b533edea2f0213c421ac0054bb4))
+
 ## [1.7.0](https://github.com/0-vortex/perfect-dmj/compare/v1.6.0...v1.7.0) (2026-12-16)
 
 ### 🍕 Features
